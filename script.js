@@ -271,3 +271,53 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && projectModal.classList.contains("active"))
     closeProject();
 });
+
+
+// ===== Contact form email delivery (FormSubmit) =====
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+const contactSubmit = document.getElementById("contactSubmit");
+
+if (contactForm && formStatus && contactSubmit) {
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    // Honeypot field: quietly ignore likely automated spam submissions.
+    if (contactForm.elements["_honey"].value) return;
+
+    const originalButtonText = contactSubmit.textContent;
+    contactSubmit.disabled = true;
+    contactSubmit.textContent = "Sending...";
+    formStatus.textContent = "";
+    formStatus.className = "form-status";
+
+    try {
+      const response = await fetch(
+        "https://formsubmit.co/ajax/bhupendrapatil9111@gmail.com",
+        {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" },
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || result.success !== "true") {
+        throw new Error(result.message || "The message could not be sent.");
+      }
+
+      contactForm.reset();
+      formStatus.textContent =
+        "Thank you! Your message has been sent. I will get back to you soon.";
+      formStatus.classList.add("success");
+    } catch (error) {
+      formStatus.textContent =
+        "Sorry, your message could not be sent right now. Please email bhupendrapatil9111@gmail.com directly.";
+      formStatus.classList.add("error");
+    } finally {
+      contactSubmit.disabled = false;
+      contactSubmit.textContent = originalButtonText;
+    }
+  });
+}

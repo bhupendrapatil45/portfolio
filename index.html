@@ -396,30 +396,40 @@
         </div>
 
         <form class="contact-form" id="contactForm">
-          <label>Your Name</label>
+          <input type="hidden" name="_subject" value="New Portfolio Contact Message" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <label for="contactName">Your Name</label>
           <input
+            id="contactName"
             type="text"
             name="name"
             placeholder="Enter your name"
+            autocomplete="name"
             required
           />
 
-          <label>Your Email</label>
+          <label for="contactEmail">Your Email</label>
           <input
+            id="contactEmail"
             type="email"
             name="email"
             placeholder="Enter your email"
+            autocomplete="email"
             required
           />
 
-          <label>Your Message</label>
+          <label for="contactMessage">Your Message</label>
           <textarea
+            id="contactMessage"
             name="message"
             placeholder="Write your message here..."
             required
           ></textarea>
 
-          <button type="submit">✈ Send Message</button>
+          <button type="submit" id="contactSubmit">✈ Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
